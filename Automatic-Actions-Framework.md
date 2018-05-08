@@ -26,3 +26,25 @@ For deterministic actions, we want to employ the use of batch actions as much as
 Such relative batch actions also prevent witness manipulation of state through front running actions.
 
 Actions creating new actions also helps prevent front running. While we cannot prevent witnesses from including actions in a specific order, (doing so would require moving bandwidth back in to consensus) if an action generates another action, it enforces a relative ordering between certain actions that may have ordering dependencies associated with them.
+
+## Implementation Notes
+
+### Claiming SMT tokens
+
+Within a given SMT, claims MUST be processed in FIFO order.  The code should be written to allow processing of multiple claims for a single SMT within a single block.
+
+The action key for SMT claims is the SMT's asset ID.
+
+### Refunding SMT contributions
+
+Refunds should not be automatic actions.  Refunds should be operations; a user must explicitly issue a transaction in order to receive a refund for an SMT launch that did not occur.  If the total contribution of users who *do not* choose to be refunded is greater than the minimum, a delayed launch can occur.
+
+### Market maker ping transactions
+
+The action key for a market maker ping transaction is the SMT's asset ID.
+
+### SMT emissions
+
+SMT emission should have its own clock which advances one "tick" every time an action occurs.  So if an SMT is programmed to emit every hour, and it has been 20 hours since the last action, the next action will only do a single hour's worth of emission.  For an SMT whose emission has become backlogged, multiple emission actions could potentially be included in a single block.
+
+The action key for SMT emissions is the SMT's asset ID.
