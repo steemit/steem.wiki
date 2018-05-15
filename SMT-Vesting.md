@@ -1,6 +1,6 @@
 ## Stability
 
-Let `p` be the pot, and `c` be the claims.  Let `r(p, c) = c/p` be the exchange rate (number of claims per pot token).  Suppose the pot increases by `Δp = kp`.  Then:
+Let `p` be the pot (`total_vesting_fund_steem`), and `c` be the claims (`VESTS`).  Let `r(p, c) = c/p` be the exchange rate (number of claims per pot token).  Suppose the pot increases by `Δp = kp`.  Then:
 
 ```
 r(p + Δp, c) = c/(p + Δp)
