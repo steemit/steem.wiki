@@ -49,7 +49,7 @@ transfer_to_vesting alice alice {"amount":"45000", "precision":3, "nai":"@@00000
 withdraw_vesting alice {"amount":"1000000", "precision":6, "nai":"@@000000037"} true
 ```
 
-## Websocket proxy
+### Websocket proxy
 
 If things aren't going well, it may help to implement a proxy for Websockets.  Here's a quick one I (@theoreticalbts) wrote using the `tornado` framework in Python (if you want to change the port numbers, you need to edit the script):
 
