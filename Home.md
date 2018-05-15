@@ -1,4 +1,6 @@
-## Steem Wiki
+## Blockchain Wiki
+
+[Smart Media Tokens](Smart-Media-Tokens)
 
 [Automatic Actions Framework](Automatic-Actions-Framework)
 
