@@ -66,3 +66,11 @@ bp.history_bytes *= 0.9998;
 
 The resource budget pool can be viewed as the blockchain's "stockpile" of each resource, which it "sells" for RC.  The price of each resource is based on the current level of the stockpile.  Exactly how the price
 is determined isn't very important, as long as it is a decreasing, smooth curve.
+
+The specific cost curve is:
+
+```
+p(x) = A / (B + x)
+```
+
+where `A` and `B` are parameters which may be set to different values for different resources.
