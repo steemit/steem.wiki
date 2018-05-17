@@ -21,17 +21,27 @@ Let's denote as `p_0` the value of `p(0)`, which is of course `p_0 = A / B`.  In
 
 - Suppose there are no resources in the pool
 - Suppose all users have maximum RC reserves
-- Suppose all users spend all RC reserves and income on this resource
+- Suppose all users spend all RC reserves and regen on this resource
 - Suppose all users run out of resources at time `t_drain`
 
 Then we can solve for `p_0` in terms of `t_drain` and the budget:
 
 ```
-global_rc_capacity + global_rc_income * drain_time = p_0 * budget * drain_time
-p_0 = (global_rc_capacity + global_rc_income * drain_time) / (budget * drain_time)
+global_rc_capacity + global_rc_regen * drain_time = p_0 * budget * drain_time
+p_0 = (global_rc_capacity + global_rc_regen * drain_time) / (budget * drain_time)
 ```
 
 Suppose `drain_time = 1 hour`.  Then the interpretation of this equation is that, in an hour, users in the aggregate can only muster RC equal to their RC capacity plus an hour's worth of RC regen, call this much RC `rc_1h`.  If we say this RC "should" be *just enough* to pay for `res_1h`, 1 hour's worth of a single resource (say, an hour's worth of history bytes).  That implies a resource price of `rc_1h / res_1h`, which is the price we set the value of `p_0` to.
+
+If we substitute for `global_rc_capacity` and simplify, we get an alternative expression for `p_0` which may be useful for some analysis:
+
+```
+p_0 = (global_rc_capacity + global_rc_regen * drain_time) / (budget * drain_time)
+    = (global_rc_regen * rc_regen_time + global_rc_regen * drain_time) / (budget * drain_time)
+    = (global_rc_regen / budget) * (1 + rc_regen_time / drain_time)
+```
+
+The first multiplicative term, `global_rc_regen / budget`, is the *balanced budget price* which would cause spending to match outflow; let us say `p_bb = global_rc_regen / budget`.  This is the equilibrium price if users have no reserves and spend all RC's on this resource.  This is multiplied by a multiplier which represents the temporary level the price can rise to, which is ultimately unsustainable due to finite reserves.
 
 ### Setting B
 
