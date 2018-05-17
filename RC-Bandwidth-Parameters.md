@@ -6,7 +6,7 @@ Each pool has its own values of the following constants:
 - `budget_time` : Time interval for budgeting.
 - `budget` : How much the resource increases linearly over `budget_time`.
 - `half_life` : Time until the resource would decay to 50% of its initial size with no load or budget.
-- `drain_time` : Time until user RC would decrease to 0% of its capacity in the hypothetical world where all users have saved maximum RC, use all RC and RC regen on this resource, and the resource increases with budget but does not decay.
+- `drain_time` : Time until user RC would decrease to 0% of its capacity in the hypothetical world where all users have saved maximum RC, use all RC and RC regen on this resource, and the resource pool is empty (so the price is at its maximum value and there is budget but no drain).
 - `inelasticity_threshold` : Percentage of the equilibrium value that serves as a boundary between elastic and inelastic prices.
 
 ### Computed values
